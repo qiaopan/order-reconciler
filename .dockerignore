@@ -1,5 +1,5 @@
 .git
-src
+node_modules
 tests
 reports
 server.log
