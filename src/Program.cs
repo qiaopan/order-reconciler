@@ -35,5 +35,8 @@ foreach (var group in report.Issues.GroupBy(i => i.Kind).OrderBy(g => g.Key))
 Console.WriteLine($"Saved reports/{Path.GetFileName(file)}");
 
 if (args.Contains("--once")) return;   // for a nightly job: write the report and stop
-Console.WriteLine("Open http://localhost:5080");
-app.Run("http://localhost:5080");
+// A cloud host sets PORT and needs the app to listen on all addresses. Locally it stays on this machine only.
+var port = Environment.GetEnvironmentVariable("PORT");
+var url = port is null ? "http://localhost:5080" : $"http://0.0.0.0:{port}";
+Console.WriteLine($"Open {url}");
+app.Run(url);

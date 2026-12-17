@@ -3,3 +3,4 @@ obj/
 reports/
 .DS_Store
 server.log
+publish/

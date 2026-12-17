@@ -14,6 +14,8 @@ You need the .NET 11 SDK.
 
 This writes `reports/2026-12-17.html` and shows the same report at http://localhost:5080. For a nightly job, `./run.sh --once` writes the file and stops.
 
+To run it in a container, run `dotnet publish src -c Release -o publish -p:UseAppHost=false`, then `docker build -t order-reconciler .`. It listens on port 8080.
+
 Run the tests from the `tests` folder:
 
 ```bash
