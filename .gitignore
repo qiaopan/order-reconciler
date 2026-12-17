@@ -1,0 +1,4 @@
+bin/
+obj/
+reports/
+.DS_Store
